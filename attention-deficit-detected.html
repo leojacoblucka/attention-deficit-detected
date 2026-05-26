@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ System Update Required</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161b26;
+            --accent-color: #ff4a5a;
+            --text-main: #ffffff;
+            --text-muted: #8a99ad;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 74, 90, 0.2);
+            text-align: center;
+        }
+
+        .alert-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .status-box {
+            background: rgba(255, 74, 90, 0.1);
+            border: 1px dashed var(--accent-color);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .interactive-zone {
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 74, 90, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        #runaway-btn {
+            position: absolute;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .success-screen {
+            display: none;
+        }
+
+        .success-screen h2 {
+            color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <!-- Step 1: The Playful Warning -->
+        <div id="step-1">
+            <div class="alert-icon">⚠️</div>
+            <h1>Attention Deficit Detected</h1>
+            <p>Our proximity sensors indicate your thumbs are currently busy typing to someone who isn't your favorite person (me). Let's fix this system error immediately.</p>
+            
+            <div class="status-box" id="status-text">
+                Current Status: Distracted 📲
+            </div>
+
+            <button class="btn" onclick="nextStep()">Initialize Retrieval Protocol</button>
+        </div>
+
+        <!-- Step 2: The Interactive Game -->
+        <div id="step-2" style="display: none;">
+            <div class="alert-icon">🔒</div>
+            <h1>Locking Your Focus</h1>
+            <p>To resume normal operations, please click the button below to acknowledge that I am 100% more entertaining.</p>
+            
+            <div class="interactive-zone" id="zone">
+                <button class="btn" id="runaway-btn" onmouseover="flyAway()">Click to Acknowledge</button>
+            </div>
+            <p style="font-size: 0.8rem; font-style: italic;">Note: Escaping this page is not an authorized option.</p>
+        </div>
+
+        <!-- Step 3: The Reward / Resolution -->
+        <div id="step-3" class="success-screen">
+            <div class="alert-icon" style="color: #2ed573;">❤️</div>
+            <h2>System Restored!</h2>
+            <p>Excellent choice. Your attention has been successfully reallocated to where it belongs.</p>
+            <div class="status-box" style="background: rgba(46, 213, 115, 0.1); border-color: #2ed573; color: #2ed573;">
+                Current Status: Protected & Loved 🥰
+            </div>
+            <p>Now close that other chat and come tell me about your day. I missed you.</p>
+        </div>
+    </div>
+
+    <script>
+    let attemptCount = 0;
+
+    function nextStep() {
+        document.getElementById('step-1').style.display = 'none';
+        document.getElementById('step-2').style.display = 'block';
+        
+        // Setup listeners for both desktop and mobile touch devices
+        const btn = document.getElementById('runaway-btn');
+        btn.addEventListener('mouseover', handleAvoidance);
+        btn.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Prevents accidental click triggering on mobile
+            handleAvoidance();
+        });
+        btn.onclick = winGame;
+    }
+
+    function handleAvoidance() {
+        const btn = document.getElementById('runaway-btn');
+        const zone = document.getElementById('zone');
+        
+        attemptCount++;
+
+        // After 5 attempts, let her win
+        if (attemptCount > 5) {
+            btn.style.position = 'static';
+            btn.style.transform = 'none';
+            btn.innerText = "Fine, you caught me! ❤️";
+            
+            // Remove the runaway behavior
+            btn.replaceWith(btn.cloneNode(true));
+            document.getElementById('runaway-btn').onclick = winGame;
+            return;
+        }
+
+        // Safe boundary calculations relative to the zone container
+        const padding = 10;
+        const maxX = zone.clientWidth - btn.clientWidth - padding;
+        const maxY = zone.clientHeight - btn.clientHeight - padding;
+
+        // Ensure positions stay within safe viewable bounds
+        const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+        btn.style.left = randomX + 'px';
+        btn.style.top = randomY + 'px';
+
+        // Dynamic cheeky texts
+        const snappyTexts = [
+            "Nope! 😜",
+            "Try harder!",
+            "Still texting him?",
+            "Look over here!",
+            "Almost got it..."
+        ];
+        btn.innerText = snappyTexts[Math.floor(Math.random() * snappyTexts.length)];
+    }
+
+    function winGame() {
+        document.getElementById('step-2').style.display = 'none';
+        document.getElementById('step-3').style.display = 'block';
+    }
+</script>
+</body>
+</html>
